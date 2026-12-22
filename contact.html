@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="styleothers.css">
+    <title>Contact Us - World Capitals</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"> 
+            <h1>Capitals</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contact</a>
+            <a href="signin.html">Sign in</a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        
+        <form id="contact-box">
+            <h2>Contact Us</h2>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message here..."></textarea>
+            </div>
+
+           <button type="submit" class="submit-btn">Send Message</button>
+           <p id="form-note"></p>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; rawan. All rights reserved.</p>
+    </footer>
+    <script>
+        let contactForm = document.getElementById("contact-box");
+        let nameInput = document.getElementById("name");
+        let emailInput = document.getElementById("email");
+        let messageInput = document.getElementById("message");
+        let formNote = document.getElementById("form-note");
+
+        contactForm.addEventListener("submit", (e) => {
+        e.preventDefault(); 
+
+    
+    if (nameInput.value.trim() === "" || emailInput.value.trim() === "" || messageInput.value.trim() === "") {
+        formNote.textContent = "Please fill in all fields before sending.";
+        formNote.style.color = "red";
+        return;
+    }
+
+    
+    formNote.textContent = `Thank you, ${nameInput.value.trim()}! We received your message and will reply to you as soon as possible.`;
+    formNote.style.color = "green";
+
+    
+    contactForm.reset();
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="styleothers.css">
+    <title>Sign In - World Capitals</title>
+
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"> 
+            <h1>Capitals</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" >About us</a>
+            <a href="contact.html">Contact</a>
+            <a href="signin.html">Sign in</a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        
+        <form id="form-box">
+            <h2>Sign In</h2>
+            <div class="form-group">
+                <label for="username">Username or Email:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username or email">
+                <p id="hint"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password">
+            </div>
+
+            <button type="submit" class="submit-btn">Sign In</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; rawan. All rights reserved.</p>
+    </footer>
+    <script>
+        let usernameinput =document.getElementById("username");
+        let hint =document.getElementById("hint");
+        usernameinput.addEventListener("focus" , () =>{
+        hint.textContent="Username Shouldn't Be Less than 3 Letters";
+        hint.style.color="gray";
+        
+        });
+        usernameinput.addEventListener("blur" , (e)=>{
+        if (usernameinput.value.length<3){
+           hint.textContent="The Username Less Than 3 Letter"
+           hint.style.color="red";
+        }
+       else{
+           hint.textContent="Right Username.";
+           hint.style.color="green";
+        }
+        });
+    </script>
+</body>
+</html>
